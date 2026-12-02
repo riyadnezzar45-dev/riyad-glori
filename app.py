@@ -66,7 +66,7 @@ from guest_generator import AccountGenerator, build_login_and_data_payloads
 # ==================== CONFIGURATION ====================
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 WEB_HOST = "0.0.0.0"
-WEB_PORT = 20311
+WEB_PORT = int(os.environ.get("PORT", "20311"))
 RELEASE_VERSION = "OB55"
 
 ACCOUNTS_FILE = os.path.join(CURRENT_DIR, "accounts.json")
@@ -4393,7 +4393,7 @@ async def main():
     except Exception as e:
         print_warning(f"Web server failed to start on port {WEB_PORT}: {e}")
 
-    if "--autoload" in sys.argv:
+    if "--autoload" in sys.argv or (not sys.stdin or not sys.stdin.isatty()):
         _mini_banner()
         cnt = await _load_and_start_existing_bots()
         if cnt == 0:
