@@ -1,0 +1,136 @@
+{
+  "admin": {
+    "password": "393cd43f824b27e1def06f7b8e140ac81bff70ff12fde2a138b82092fe1ee2d3",
+    "is_admin": true,
+    "credits": 999999,
+    "guilds": [],
+    "created": 1796226330.473992
+  },
+  "riyad": {
+    "password": "0fe257c0bbde2ee686f7a06ec88c5ba0720ff723c56cded2ae25e1f55a12cd43",
+    "is_admin": false,
+    "credits": 16,
+    "guilds": [
+      {
+        "guild_id": "3107845178",
+        "clan_id": "3107845178",
+        "count": 4,
+        "region": "ME",
+        "at": 1796226349.6996338
+      }
+    ],
+    "created": 1796226330.4813225
+  },
+  "eifid": {
+    "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "is_admin": false,
+    "credits": 12,
+    "guilds": [
+      {
+        "guild_id": "3107845178",
+        "clan_id": "3107845178",
+        "count": 4,
+        "region": "ME",
+        "at": 1796226712.7267962
+      },
+      {
+        "guild_id": "3107845178",
+        "clan_id": "3107845178",
+        "count": 4,
+        "region": "ME",
+        "at": 1796226713.010556
+      }
+    ],
+    "created": 1796226698.2425244
+  },
+  "riyada": {
+    "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "is_admin": false,
+    "credits": 16,
+    "guilds": [
+      {
+        "guild_id": "3107845178",
+        "clan_id": "3107845178",
+        "count": 4,
+        "region": "ME",
+        "at": 1796227203.0706284
+      }
+    ],
+    "created": 1796227192.4659274
+  },
+  "eifixj": {
+    "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "is_admin": false,
+    "credits": 16,
+    "guilds": [
+      {
+        "guild_id": "3107845178",
+        "clan_id": "3107845178",
+        "count": 4,
+        "region": "ME",
+        "at": 1796227827.813701
+      }
+    ],
+    "created": 1796227817.4548907
+  },
+  "sockdk": {
+    "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "is_admin": false,
+    "credits": 16,
+    "guilds": [
+      {
+        "guild_id": "3107845178",
+        "clan_id": "3107845178",
+        "count": 4,
+        "region": "ME",
+        "at": 1796228375.3986373
+      }
+    ],
+    "created": 1796228363.8322916
+  },
+  "rififi": {
+    "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "is_admin": false,
+    "credits": 16,
+    "guilds": [
+      {
+        "guild_id": "3107845178",
+        "clan_id": "3107845178",
+        "count": 4,
+        "region": "ME",
+        "at": 1796229004.1344872
+      }
+    ],
+    "created": 1796228987.5310571
+  },
+  "eifkdkd": {
+    "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "is_admin": false,
+    "credits": 16,
+    "guilds": [
+      {
+        "guild_id": "3107845178",
+        "clan_id": "3107845178",
+        "count": 4,
+        "region": "ME",
+        "at": 1796237466.6394107
+      }
+    ],
+    "created": 1796237433.7954075
+  },
+  "apapa": {
+    "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "is_admin": false,
+    "credits": 16,
+    "guilds": [
+      {
+        "guild_id": "3107845178",
+        "clan_id": "3107845178",
+        "count": 4,
+        "region": "ME",
+        "at": 1796240700.3680103
+      }
+    ],
+    "created": 1796240689.9989161
+  }
+}
