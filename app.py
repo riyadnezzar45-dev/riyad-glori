@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-# =========
+# ==============================================================================
+#  JXE BR RANK GLORY — Master Web System & Core Automation
+#  Brand: JXE | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
+# ==============================================================================
 
 import asyncio
 import base64
@@ -23,6 +26,8 @@ import warnings
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
+_IS_TERMUX = ("com.termux" in os.environ.get("PREFIX", "")) or os.path.exists("/data/data/com.termux") or hasattr(sys, "getandroidapilevel")
+
 if sys.platform == "win32":
     try:
         if hasattr(sys.stdout, "reconfigure"):
@@ -39,11 +44,13 @@ else:
             resource.setrlimit(resource.RLIMIT_NOFILE, (_target_fd, _hard_fd))
     except Exception:
         pass
-    try:
-        import uvloop
-        uvloop.install()
-    except Exception:
-        pass
+    if not _IS_TERMUX:
+        try:
+            import uvloop
+            if "uvloop" not in type(asyncio.get_event_loop_policy()).__module__:
+                uvloop.install()
+        except Exception:
+            pass
 
 warnings.filterwarnings("ignore")
 try:
@@ -66,12 +73,12 @@ import StartMatch_pb2
 import reqClan_pb2
 import infoClan_pb2
 from message_ids import MESSAGE_ID_TO_NAME
-from guest_generator import AccountGenerator, build_login_and_data_payloads
+from guest_generator import AccountGenerator, build_login_and_data_payloads, REGIONAL_IPS, canonical_region, registration_lang
 
 # ==================== CONFIGURATION ====================
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 WEB_HOST = "0.0.0.0"
-WEB_PORT = int(os.environ.get("PORT", 8080))
+WEB_PORT = int(os.environ.get("PORT", 20000))
 
 ACCOUNTS_FILE = os.path.join(CURRENT_DIR, "accounts.json")
 TOKEN_CACHE_FILE = os.path.join(CURRENT_DIR, "token_cache.json")
@@ -90,7 +97,7 @@ os.makedirs(TEMPLATES_DIR, exist_ok=True)
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
 TOKEN_CACHE_TTL = 21600
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "RIYAD")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "riyad")
 
 # Battle Royale Configuration (Strictly BR Mode)
 BR_MODE_ID = 1
@@ -100,7 +107,7 @@ TEAM_MODE = True
 TEAM_SIZE = 4
 TEAM_BOTS = 4
 START_MATCH_INTERVAL = 0.15
-NEW_MATCH_DELAY = 2
+NEW_MATCH_DELAY = 6.0
 MAX_MATCH_DURATION = 1500
 MATCH_IDLE_TIMEOUT = 30.0
 
@@ -127,8 +134,8 @@ API_KEY = HEX_KEY.encode()
 
 REGION_LANG = {
     "ME": "ar", "IND": "hi", "ID": "id", "VN": "vi", "TH": "th", "BD": "bn",
-    "PK": "ur", "TW": "zh", "RU": "ru", "SAC": "es", "BR": "pt", "NA": "en",
-    "SG": "en", "US": "en"
+    "PK": "ur", "TW": "zh", "RU": "ru", "CIS": "ru", "SAC": "es", "BR": "pt",
+    "NA": "es", "SG": "en", "US": "es", "EU": "de", "EUROPE": "de", "LK": "en"
 }
 
 REGION_CLIENT_URLS = {
@@ -141,15 +148,18 @@ REGION_CLIENT_URLS = {
 
 
 def _default_client_url(region: str = "BD") -> str:
-    return REGION_CLIENT_URLS.get(str(region or "BD").upper(), "https://clientbp.ppmainecoonghj.com")
+    return REGION_CLIENT_URLS.get(canonical_region(region), "https://clientbp.ppmainecoonghj.com")
 
 
 def _normalize_server_url(url: Optional[str], region: str = "BD") -> str:
-    reg = str(region or "BD").upper()
+    reg = canonical_region(region)
     u = str(url or "").strip().rstrip("/")
     if reg == "IND":
         if not u or "client.ind.freefiremobile.com" in u or "ppmainecoonghj.com" in u:
             return "https://clientbp.freefireind.in"
+    elif reg in ("BR", "US", "NA", "SAC"):
+        if not u or "ppmainecoonghj.com" in u:
+            return "https://client.us.freefiremobile.com"
     return u or _default_client_url(reg)
 
 
@@ -176,19 +186,19 @@ def print_colored(text: str, color: str = Colors.WHITE):
 
 
 def print_success(text: str):
-    print_colored(f"[RIYAD OK] {text}", Colors.GREEN)
+    print_colored(f"[JXE OK] {text}", Colors.GREEN)
 
 
 def print_error(text: str):
-    print_colored(f"[RIYAD ERR] {text}", Colors.RED)
+    print_colored(f"[JXE ERR] {text}", Colors.RED)
 
 
 def print_warning(text: str):
-    print_colored(f"[RIYAD WARN] {text}", Colors.YELLOW)
+    print_colored(f"[JXE WARN] {text}", Colors.YELLOW)
 
 
 def print_info(text: str):
-    print_colored(f"[RIYAD INFO] {text}", Colors.CYAN)
+    print_colored(f"[JXE INFO] {text}", Colors.CYAN)
 
 
 # ==================== BOT STATE ====================
@@ -228,7 +238,7 @@ class BotState:
                 self.logs = self.logs[-600:]
             lvl = (level or "info").lower()
             color = Colors.CYAN if lvl == "info" else (Colors.GREEN if lvl in ("success", "ok") else (Colors.RED if lvl == "error" else Colors.YELLOW))
-            print_colored(f"[{t}] [RIYAD-{lvl.upper()}] {msg}", color)
+            print_colored(f"[{t}] [JXE-{lvl.upper()}] {msg}", color)
         except Exception:
             pass
 
@@ -454,7 +464,7 @@ def load_users() -> dict:
     try:
         with open(USERS_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
-            # Ensure admin account is synced with ADMIN_PASSWORD ("RIYAD")
+            # Ensure admin account is synced with ADMIN_PASSWORD ("JXE")
             admin_pwd_hash = hashlib.sha256(ADMIN_PASSWORD.encode()).hexdigest()
             if "admin" not in data or data.get("admin", {}).get("password") != admin_pwd_hash:
                 data["admin"] = {
@@ -478,8 +488,8 @@ def save_users(users: dict):
 def load_coupons() -> dict:
     if not os.path.exists(COUPONS_FILE):
         default_coupons = {
-            "RIYAD-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
-            "RIYAD-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
+            "JXE-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
+            "JXE-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
         }
         save_coupons(default_coupons)
         return default_coupons
@@ -683,7 +693,7 @@ def cache_invalidate(uid: str) -> None:
         _save_token_cache(cache)
 
 
-def _get_device_for_uid(uid: str) -> dict:
+def _get_device_for_uid(uid: str, region: str = "BD") -> dict:
     devs = {}
     if os.path.exists(DEVICES_FILE):
         try:
@@ -694,26 +704,28 @@ def _get_device_for_uid(uid: str) -> dict:
         except Exception:
             devs = {}
     k = str(uid)
+    reg = canonical_region(region)
+    reg_ips = REGIONAL_IPS.get(reg, REGIONAL_IPS["BD"])
     if k in devs and isinstance(devs[k], dict) and devs[k].get("unique_device_id"):
-        if not devs[k].get("client_ip"):
-            devs[k]["client_ip"] = random.choice([
-                f"103.{random.randint(4,15)}.{random.randint(0,255)}.{random.randint(1,254)}",
-                f"27.{random.randint(123,147)}.{random.randint(0,255)}.{random.randint(1,254)}",
-                f"202.{random.randint(134,140)}.{random.randint(0,255)}.{random.randint(1,254)}",
-            ])
+        cip = str(devs[k].get("client_ip") or "")
+        is_bd_or_asian_ip = cip.startswith(("103.", "27.", "202.", "110."))
+        if (not cip) or (reg in ("ME", "BR", "NA", "US", "SAC", "EUROPE", "CIS", "RU") and is_bd_or_asian_ip):
+            devs[k]["client_ip"] = random.choice(reg_ips)
+            try:
+                tmp = DEVICES_FILE + ".tmp"
+                with open(tmp, "w", encoding="utf-8") as f:
+                    json.dump(devs, f, indent=2)
+                os.replace(tmp, DEVICES_FILE)
+            except Exception:
+                pass
         return devs[k]
     nd = {
         "unique_device_id": f"Google|{uuid.uuid4()}",
-        "client_ip": random.choice([
-            f"103.{random.randint(4,15)}.{random.randint(0,255)}.{random.randint(1,254)}",
-            f"27.{random.randint(123,147)}.{random.randint(0,255)}.{random.randint(1,254)}",
-            f"202.{random.randint(134,140)}.{random.randint(0,255)}.{random.randint(1,254)}",
-            f"110.{random.randint(232,235)}.{random.randint(0,255)}.{random.randint(1,254)}",
-        ]),
-        "brand": "Xiaomi",
-        "model": "Xiaomi POCO X3",
-        "gpu_renderer": "Adreno (TM) 618",
-        "system_software": "Android OS 10 / API-29 (QQ3A.200805.001/135998ea76)",
+        "client_ip": random.choice(reg_ips),
+        "brand": "samsung",
+        "model": "samsung SM-E135F",
+        "gpu_renderer": "Mali-G52",
+        "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)",
     }
     devs[k] = nd
     try:
@@ -737,7 +749,10 @@ def _get_app_http_client() -> httpx.AsyncClient:
     if _APP_HTTP_CLIENT is None:
         lim = httpx.Limits(max_connections=60, max_keepalive_connections=20)
         try:
-            tr = httpx.AsyncHTTPTransport(verify=False, local_address="0.0.0.0", retries=1)
+            if _IS_TERMUX:
+                tr = httpx.AsyncHTTPTransport(verify=False, retries=1)
+            else:
+                tr = httpx.AsyncHTTPTransport(verify=False, local_address="0.0.0.0", retries=1)
             _APP_HTTP_CLIENT = httpx.AsyncClient(timeout=8.0, verify=False, limits=lim, transport=tr)
         except Exception:
             _APP_HTTP_CLIENT = httpx.AsyncClient(timeout=8.0, verify=False, limits=lim)
@@ -1491,28 +1506,29 @@ async def play_game(server_ip_port: str, thunder: str, sharma: str, udp_key: str
 
 
 # ==================== AUTHENTICATION & LOGIN WORKFLOW (LEVEL-UP-OUT) ====================
-_VER_CACHE: Optional[Tuple[str, str, str]] = None
-_VER_CACHE_TIME: float = 0.0
+_VER_CACHE: Dict[str, Tuple[Tuple[str, str, str], float]] = {}
 
-async def _get_version_config_cached() -> Tuple[str, str, str]:
-    global _VER_CACHE, _VER_CACHE_TIME
-    if _VER_CACHE and (time.time() - _VER_CACHE_TIME) < 7200.0:
-        return _VER_CACHE
+async def _get_version_config_cached(region: str = "BD") -> Tuple[str, str, str]:
+    reg = canonical_region(region)
+    cached = _VER_CACHE.get(reg)
+    if cached and (time.time() - cached[1]) < 7200.0:
+        return cached[0]
     try:
+        lang = REGION_LANG.get(reg, "en")
         cli = _get_app_http_client()
         r = await cli.get(
             "https://version.ggwhitehawk.com/live/ver.php"
-            "?version=1.135.1&lang=hi&device=android&channel=android"
-            "&appstore=googleplay&region=BD&whitelist_version=1.3.0&whitelist_sp_version=1.0.0"
+            f"?version=1.135.1&lang={lang}&device=android&channel=android"
+            f"&appstore=googleplay&region={reg}&whitelist_version=1.3.0&whitelist_sp_version=1.0.0"
         )
         if r.status_code == 200:
                 d = r.json()
                 rel = d.get("latest_release_version") or "OB56"
                 cv = d.get("remote_version") or "1.135.3"
                 su = d.get("server_url") or "https://loginbp.ppmainecoonghj.com/"
-                _VER_CACHE = (rel, cv, su)
-                _VER_CACHE_TIME = time.time()
-                return _VER_CACHE
+                res = (rel, cv, su)
+                _VER_CACHE[reg] = (res, time.time())
+                return res
     except Exception:
         pass
     return ("OB56", "1.135.3", "https://loginbp.ppmainecoonghj.com/")
@@ -1554,7 +1570,7 @@ def _extract_raw_key_iv(resp_bytes: bytes, offset: int = 0) -> Tuple[bytes, byte
 
 async def get_payload(access_token: str, open_id: str, platform: Any, version: str,
                       lang_code="en", region="BD", uid_hint: Optional[str] = None) -> Tuple[bytes, bytes]:
-    dev = _get_device_for_uid(str(uid_hint or open_id))
+    dev = _get_device_for_uid(str(uid_hint or open_id), region=region)
     return build_login_and_data_payloads(
         access_token, open_id, platform, version, lang_code=lang_code, region=region,
         client_ip=dev.get("client_ip"), device_id=dev.get("unique_device_id")
@@ -1576,7 +1592,7 @@ async def gl_major_login(payload: bytes, login_url: str, release_version: str) -
         "X-Unity-Version": "2018.4.12f1",
     }
     _BAN_STATUS = {2, 3, 8, 9, 10, 14, 15}
-    _BAN_WORDS = ("protection bypass", "ban", "suspend", "frozen", "freeze", "terminated", "block", "disabled", "restricted")
+    _BAN_WORDS = ("protection bypass", "ban", "suspend", "frozen", "freeze", "terminated", "block", "disabled", "restricted", "modifier")
     try:
         ssl_ctx = ssl.create_default_context()
         ssl_ctx.check_hostname = False
@@ -1588,7 +1604,7 @@ async def gl_major_login(payload: bytes, login_url: str, release_version: str) -
                     return None
                 resp_bytes = await r.read()
                 low_raw = resp_bytes.decode("latin1", errors="ignore").lower()
-                if any(w in low_raw for w in ("protection bypass", "suspended", "account banned")):
+                if any(w in low_raw for w in ("protection bypass", "suspended", "account banned", "modifiers")):
                     return "BANNED"
                 best = None
                 best_score = -1
@@ -1666,7 +1682,7 @@ async def process_account_uid_pass(uid: str, password: str, region_override: Opt
     if cached:
         return cached
 
-    region = (region_override or "BD").upper()
+    region = canonical_region(region_override or "BD")
 
     # Fast-path: Check accounts.json for freshly generated account token
     if os.path.exists(ACCOUNTS_FILE):
@@ -1711,7 +1727,7 @@ async def process_account_uid_pass(uid: str, password: str, region_override: Opt
         except Exception:
             pass
 
-    release_v, app_version, login_url = await _get_version_config_cached()
+    release_v, app_version, login_url = await _get_version_config_cached(region)
     _BAN_CODES = {1013, 1014, 1015, 10013, 10014, 10015, 4026531857}
     _BAN_WORDS = ("ban", "suspend", "frozen", "freeze", "terminated", "blocked", "disabled", "restricted")
 
@@ -1760,9 +1776,9 @@ async def process_account_uid_pass(uid: str, password: str, region_override: Opt
                 return None
 
             # 2. Persistent Device + MajorLogin & GetLoginData Payloads
-            dev = _get_device_for_uid(str(uid))
+            dev = _get_device_for_uid(str(uid), region=region)
             major_payload, login_payload = build_login_and_data_payloads(
-                access_token, open_id, platform, app_version, region=region,
+                access_token, open_id, platform, app_version, lang_code=registration_lang(region), region=region,
                 client_ip=dev.get("client_ip"), device_id=dev.get("unique_device_id")
             )
             res_json = await gl_major_login(major_payload, login_url, release_v)
@@ -1905,7 +1921,7 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
             bot_state.log(f"[TEAM {group_id}] {uid_str} is Squad Leader! Creating BR squad...", "success")
             await asyncio.sleep(TEAM_READY_DELAY)
 
-            # Send RIYAD BR Ranked Create Team Packet
+            # Send JXE BR Ranked Create Team Packet
             pkt = JXE_create_team(key, iv, region=region)
             if not writer.is_closing():
                 writer.write(pkt)
@@ -2174,7 +2190,7 @@ async def account_loop_guest(uid: str, password: str, region_override: Optional[
 
 
 # ==================== FOUR-ACCOUNT SQUAD CREATION ====================
-async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "Riyad", owner_username: Optional[str] = None):
+async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "RIYAD", owner_username: Optional[str] = None):
     bot_state.creating = True
     bot_state.create_progress = []
     bot_state.create_meta = {
@@ -2205,7 +2221,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
         bot_state.log(s, "info")
 
     try:
-        _prog(f"[riyad GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
+        _prog(f"[JXE GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
         bot_state.create_meta["step"] = 2
         bot_state.create_meta["stage_text"] = f"Generating accounts · 0 of {count}"
         loop = asyncio.get_running_loop()
@@ -2250,6 +2266,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             for a in accounts
         ]
         gid = save_team_file(clan_id, region, team_accounts)
+        br_engine.set_group_expected_bots(gid, len(accounts))
         _prog(f"[TEAM SAVED] Created Group {gid} ({len(accounts)} bots)")
 
         for a in accounts:
@@ -2277,7 +2294,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
                 "uid": uid_s,
                 "password": str(a["password"]),
                 "account_id": str(a.get("account_id") or uid_s),
-                "nickname": str(a.get("name") or a.get("nickname") or f"riyad_{uid_s[-4:]}"),
+                "nickname": str(a.get("name") or a.get("nickname") or f"RIYAD_{uid_s[-4:]}"),
                 "region": region,
                 "level": int(a.get("level", 2) or 2),
                 "exp": int(a.get("exp", 48) or 48),
@@ -2310,7 +2327,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             acc_id_s = str(a.get("account_id") or uid_s)
             bot_state.register_account(
                 uid=acc_id_s,
-                nickname=str(a.get("name") or a.get("nickname") or f"riyad_{uid_s[-4:]}"),
+                nickname=str(a.get("name") or a.get("nickname") or f"RIYAD_{uid_s[-4:]}"),
                 region=region,
                 level=int(a.get("level", 2) or 2),
                 exp=int(a.get("exp", 48) or 48),
@@ -2347,7 +2364,7 @@ async def serve_index(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>RIYAD CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>JXE CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
 
 
 async def serve_dashboard(request):
@@ -2984,6 +3001,7 @@ def _restart_team_accounts(t: dict) -> int:
     gid = str(t.get("group_id") or clan or "default")
     try:
         br_engine.reset_team_search_state(gid)
+        br_engine.set_group_expected_bots(gid, len(t.get("accounts", [])))
     except Exception:
         pass
     affected = 0
@@ -3925,6 +3943,7 @@ async def main():
             gid = team.get("group_id", "default")
             reg = team.get("region", "BD")
             clan = team.get("clan_id", "")
+            br_engine.set_group_expected_bots(gid, len(team.get("accounts", [])))
             for a in team.get("accounts", []):
                 uid = str(a.get("uid"))
                 pwd = str(a.get("password"))
@@ -3950,7 +3969,7 @@ async def main():
                         "uid": uid,
                         "password": pwd,
                         "account_id": str(a.get("account_id") or uid),
-                        "nickname": str(a.get("nickname") or f"JXE_{uid[-4:]}"),
+                        "nickname": str(a.get("nickname") or f"RIYAD_{uid[-4:]}"),
                         "region": reg,
                         "level": int(a.get("level", 2) or 2),
                         "exp": int(a.get("exp", 48) or 48),
