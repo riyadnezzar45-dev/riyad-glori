@@ -1,110 +1,145 @@
 {
-  "8607978584": {
-    "unique_device_id": "Google|dafe5e72-53ba-4df5-8c57-84ae3dfac475",
-    "client_ip": "212.100.220.14",
-    "brand": "samsung",
-    "model": "samsung SM-E135F",
-    "gpu_renderer": "Mali-G52",
-    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
-    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  "8612158861": {
+    "unique_device_id": "Google|72544a6a-61e0-44cc-a52b-01321cf3f096",
+    "brand": "vivo",
+    "model": "vivo V2149",
+    "gpu_renderer": "Mali-G57 MC2",
+    "system_software": "Android OS 13 / API-33 (TQ3A.230805.001)",
+    "screen_width": 1610,
+    "screen_height": 720,
+    "screen_dpi": "400",
+    "memory": 6144,
+    "processor_details": "ARM64 FP ASIMD AES | 2200 | 8",
+    "client_ip": "103.108.141.27"
   },
-  "8607978677": {
-    "unique_device_id": "Google|61db6b65-d35f-4183-a81d-cb79a9e9c632",
-    "client_ip": "212.100.220.14",
-    "brand": "samsung",
-    "model": "samsung SM-E135F",
-    "gpu_renderer": "Mali-G52",
-    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
-    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  "8612159508": {
+    "unique_device_id": "Google|897f2b4a-07d3-46ff-a231-f2aa1478e113",
+    "brand": "Redmi",
+    "model": "Redmi Note 11",
+    "gpu_renderer": "Adreno (TM) 610",
+    "system_software": "Android OS 13 / API-33 (TQ3A.230805.001)",
+    "screen_width": 1610,
+    "screen_height": 720,
+    "screen_dpi": "409",
+    "memory": 6144,
+    "processor_details": "ARM64 FP ASIMD AES | 2400 | 8",
+    "client_ip": "103.108.203.109"
   },
-  "8607978775": {
-    "unique_device_id": "Google|55909038-3c6e-43cb-8a96-b20de413caf3",
-    "client_ip": "185.125.190.22",
+  "8612159509": {
+    "unique_device_id": "Google|5a60261f-2394-470a-ada3-6e7920428a00",
     "brand": "samsung",
-    "model": "samsung SM-E135F",
-    "gpu_renderer": "Mali-G52",
-    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
-    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+    "model": "samsung SM-A155F",
+    "gpu_renderer": "Mali-G57 MC2",
+    "system_software": "Android OS 13 / API-33 (TQ3A.230805.001)",
+    "screen_width": 1610,
+    "screen_height": 720,
+    "screen_dpi": "390",
+    "memory": 5600,
+    "processor_details": "ARM64 FP ASIMD AES | 2200 | 8",
+    "client_ip": "103.205.10.248"
   },
-  "8607978919": {
-    "unique_device_id": "Google|fcd21baa-f7e0-4d6f-b9cf-5deb994a5965",
-    "client_ip": "82.167.12.33",
-    "brand": "samsung",
-    "model": "samsung SM-E135F",
-    "gpu_renderer": "Mali-G52",
-    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
-    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  "8612159716": {
+    "unique_device_id": "Google|26158fc4-4adb-43cc-a61f-4bf97ed875bc",
+    "brand": "Redmi",
+    "model": "Redmi Note 11",
+    "gpu_renderer": "Adreno (TM) 610",
+    "system_software": "Android OS 13 / API-33 (TQ3A.230805.001)",
+    "screen_width": 1610,
+    "screen_height": 720,
+    "screen_dpi": "409",
+    "memory": 6144,
+    "processor_details": "ARM64 FP ASIMD AES | 2400 | 8",
+    "client_ip": "103.205.247.182"
   },
-  "8607992582": {
-    "unique_device_id": "Google|8f472d42-9a50-45e9-b99e-6a67e377919b",
-    "client_ip": "178.130.120.15",
-    "brand": "samsung",
-    "model": "samsung SM-E135F",
-    "gpu_renderer": "Mali-G52",
-    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
-    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  "8612159728": {
+    "unique_device_id": "Google|09eb3177-71a8-45d7-ad41-32261ce1376b",
+    "brand": "realme",
+    "model": "realme RMX3630",
+    "gpu_renderer": "Mali-G57 MC2",
+    "system_software": "Android OS 13 / API-33 (TQ3A.230805.001)",
+    "screen_width": 1610,
+    "screen_height": 720,
+    "screen_dpi": "400",
+    "memory": 6144,
+    "processor_details": "ARM64 FP ASIMD AES | 2200 | 8",
+    "client_ip": "103.191.95.174"
   },
-  "8607992642": {
-    "unique_device_id": "Google|8480fecf-5c00-4e43-ad8c-f62174e677f2",
-    "client_ip": "212.100.220.14",
-    "brand": "samsung",
-    "model": "samsung SM-E135F",
-    "gpu_renderer": "Mali-G52",
-    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
-    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  "8612159823": {
+    "unique_device_id": "Google|48076c25-85b3-439e-aead-d78644537abc",
+    "brand": "vivo",
+    "model": "vivo V2149",
+    "gpu_renderer": "Mali-G57 MC2",
+    "system_software": "Android OS 13 / API-33 (TQ3A.230805.001)",
+    "screen_width": 1610,
+    "screen_height": 720,
+    "screen_dpi": "400",
+    "memory": 6144,
+    "processor_details": "ARM64 FP ASIMD AES | 2200 | 8",
+    "client_ip": "103.191.216.143"
   },
-  "8607992719": {
-    "unique_device_id": "Google|599c23a9-ee6f-4474-9761-eaa8d2e5ce37",
-    "client_ip": "82.167.12.33",
-    "brand": "samsung",
-    "model": "samsung SM-E135F",
-    "gpu_renderer": "Mali-G52",
-    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
-    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  "8612159848": {
+    "unique_device_id": "Google|c17f10d6-6ec0-480c-a9eb-fc99adf69b68",
+    "brand": "Redmi",
+    "model": "Redmi Note 11",
+    "gpu_renderer": "Adreno (TM) 610",
+    "system_software": "Android OS 13 / API-33 (TQ3A.230805.001)",
+    "screen_width": 1610,
+    "screen_height": 720,
+    "screen_dpi": "409",
+    "memory": 6144,
+    "processor_details": "ARM64 FP ASIMD AES | 2400 | 8",
+    "client_ip": "103.191.214.52"
   },
-  "8607992783": {
-    "unique_device_id": "Google|3d360679-6ac4-408d-96f6-d19928cf73d2",
-    "client_ip": "178.130.120.15",
+  "8636246840": {
+    "unique_device_id": "Google|d6327a0a-9198-4464-a645-ff2ef2499797",
     "brand": "samsung",
-    "model": "samsung SM-E135F",
-    "gpu_renderer": "Mali-G52",
-    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
-    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+    "model": "samsung SM-A155F",
+    "gpu_renderer": "Mali-G57 MC2",
+    "system_software": "Android OS 13 / API-33 (TQ3A.230805.001)",
+    "screen_width": 1610,
+    "screen_height": 720,
+    "screen_dpi": "390",
+    "memory": 5600,
+    "processor_details": "ARM64 FP ASIMD AES | 2200 | 8",
+    "client_ip": "178.130.108.137"
   },
-  "8608000182": {
-    "unique_device_id": "Google|3df533a5-eb4e-4d98-a080-d02d5b4feabe",
-    "client_ip": "178.130.120.15",
+  "8636246845": {
+    "unique_device_id": "Google|b1513dd3-6643-497b-a1c4-e11d0644c8b2",
     "brand": "samsung",
-    "model": "samsung SM-E135F",
-    "gpu_renderer": "Mali-G52",
-    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
-    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+    "model": "samsung SM-A155F",
+    "gpu_renderer": "Mali-G57 MC2",
+    "system_software": "Android OS 13 / API-33 (TQ3A.230805.001)",
+    "screen_width": 1610,
+    "screen_height": 720,
+    "screen_dpi": "390",
+    "memory": 5600,
+    "processor_details": "ARM64 FP ASIMD AES | 2200 | 8",
+    "client_ip": "185.125.73.19"
   },
-  "8608000342": {
-    "unique_device_id": "Google|aaa0a72e-8e83-491e-a778-4a731f1e04b1",
-    "client_ip": "212.100.220.14",
-    "brand": "samsung",
-    "model": "samsung SM-E135F",
-    "gpu_renderer": "Mali-G52",
-    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
-    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  "8636247340": {
+    "unique_device_id": "Google|6eccb0bb-fbda-4405-acd2-7f43f178c467",
+    "brand": "realme",
+    "model": "realme RMX3630",
+    "gpu_renderer": "Mali-G57 MC2",
+    "system_software": "Android OS 13 / API-33 (TQ3A.230805.001)",
+    "screen_width": 1610,
+    "screen_height": 720,
+    "screen_dpi": "400",
+    "memory": 6144,
+    "processor_details": "ARM64 FP ASIMD AES | 2200 | 8",
+    "client_ip": "185.125.248.188"
   },
-  "8608000446": {
-    "unique_device_id": "Google|51f0f69f-b5f1-4530-a03f-a8eb5bc189f6",
-    "client_ip": "178.130.120.15",
-    "brand": "samsung",
-    "model": "samsung SM-E135F",
-    "gpu_renderer": "Mali-G52",
-    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
-    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
-  },
-  "8608000564": {
-    "unique_device_id": "Google|2fbbae3c-6071-47b7-8002-822375e46364",
-    "client_ip": "185.125.190.22",
-    "brand": "samsung",
-    "model": "samsung SM-E135F",
-    "gpu_renderer": "Mali-G52",
-    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
-    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  "8636247388": {
+    "unique_device_id": "Google|3f2f6c3d-ad6e-44d7-a100-5db4ce6d2848",
+    "brand": "Redmi",
+    "model": "Redmi Note 11",
+    "gpu_renderer": "Adreno (TM) 610",
+    "system_software": "Android OS 13 / API-33 (TQ3A.230805.001)",
+    "screen_width": 1610,
+    "screen_height": 720,
+    "screen_dpi": "409",
+    "memory": 6144,
+    "processor_details": "ARM64 FP ASIMD AES | 2400 | 8",
+    "client_ip": "178.130.225.233"
   }
 }
