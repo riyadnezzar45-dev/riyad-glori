@@ -82,7 +82,7 @@ from account_creator import AccountGenerator, build_login_and_data_payloads, REG
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 WEB_HOST = "0.0.0.0"
-WEB_PORT = int(os.environ.get("PORT", 20000))
+WEB_PORT = int(os.environ.get("PORT", 8080))
 
 ACCOUNTS_FILE = os.path.join(CURRENT_DIR, "accounts.json")
 TOKEN_CACHE_FILE = os.path.join(CURRENT_DIR, "token_cache.json")
